@@ -1,0 +1,7 @@
+project_id         = "your-gcp-project-id"
+region             = "us-central1"
+gemini_location    = "global"
+environment        = "dev"
+enable_cloud_dlp   = false
+enable_model_armor = false
+deploy_cloud_run   = false

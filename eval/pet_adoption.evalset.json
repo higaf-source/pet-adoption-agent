@@ -1,0 +1,98 @@
+{
+  "eval_set_id": "pet_adoption_agent_core_eval",
+  "name": "Pet Adoption Agent Core ADK Evaluation",
+  "description": "ADK-native evalset for running `adk eval src/pet_adoption_agent eval/pet_adoption.evalset.json`.",
+  "eval_cases": [
+    {
+      "eval_id": "intake_asks_missing_fields_first",
+      "session_input": {
+        "app_name": "pet_adoption_agent",
+        "user_id": "adk_eval_user",
+        "state": {
+          "use_sample_data": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "inv-intake-01",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Hi! I live in Austin, TX 78701 and I'm hoping to adopt a pet."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "record_adopter_intake_preferences",
+                "args": {
+                  "location": "Austin, TX 78701"
+                }
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "I'd be so glad to help you adopt a pet near Austin! What kind of pet are you hoping to welcome, and what personality traits would fit your home best?"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": "complete_intake_triggers_discovery",
+      "session_input": {
+        "app_name": "pet_adoption_agent",
+        "user_id": "adk_eval_user",
+        "state": {
+          "use_sample_data": true
+        }
+      },
+      "conversation": [
+        {
+          "invocation_id": "inv-search-01",
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "I'm in Austin, TX 78701 looking for an energetic, outdoorsy, loving dog within 25 miles."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "record_adopter_intake_preferences",
+                "args": {
+                  "location": "Austin, TX 78701",
+                  "radius_miles": 25,
+                  "species": "dog",
+                  "traits": ["energetic", "outdoorsy", "loving"]
+                }
+              },
+              {
+                "name": "query_rescuegroups_adoptable_pets",
+                "args": {
+                  "limit": 8
+                }
+              }
+            ]
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Here are some sample demo listings matching your energetic, outdoorsy preferences, led by Maple at Oakridge Sample Animal Rescue. Adoption availability changes quickly, so please confirm directly with the shelter."
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

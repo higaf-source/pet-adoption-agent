@@ -1,0 +1,12 @@
+.git
+.venv
+.env
+.env.*
+.pet_adoption_data
+__pycache__
+*.pyc
+.pytest_cache
+.ruff_cache
+tests
+eval
+infra

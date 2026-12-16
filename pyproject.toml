@@ -1,0 +1,58 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pet-adoption-agent"
+version = "0.2.0"
+description = "A compassionate, grounded multi-agent pet adoption assistant built with Google ADK, featuring strict Pydantic schemas, persistent memory, context compaction, guardrails, HITL confirmations, OpenTelemetry tracing, PII redaction, and automated evaluation."
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "google-adk>=2.0.0",
+    "google-genai>=2.25.0",
+    "pydantic>=2.10.0",
+    "python-dotenv>=1.0.0",
+    "structlog>=24.4.0",
+    "sqlalchemy[asyncio]>=2.0.36",
+    "aiosqlite>=0.20.0",
+    "opentelemetry-api>=1.29.0",
+    "opentelemetry-sdk>=1.29.0",
+    "opentelemetry-exporter-otlp>=1.29.0",
+]
+
+[project.optional-dependencies]
+gcp = [
+    "google-cloud-secret-manager>=2.22.0",
+    "google-cloud-dlp>=3.26.0",
+    "google-cloud-aiplatform>=1.100.0",
+    "opentelemetry-exporter-gcp-trace>=1.9.0",
+]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.25.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.9.0",
+]
+
+[project.scripts]
+pet-adoption-agent = "pet_adoption_agent.cli:main"
+pet-adoption-eval = "pet_adoption_agent.evaluation.runner:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pet_adoption_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "eval"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
